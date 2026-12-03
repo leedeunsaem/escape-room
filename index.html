@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SECRET SCHOOL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="logo">🔐 THE SECRET SCHOOL</div>
+    <button class="teacher-btn" onclick="openTeacher()">
+      ⚙ 교사 모드
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- 시작 화면 -->
+    <section id="startScreen" class="screen">
+      <div class="hero">
+        <div class="hero-icon">🏫</div>
+        <p class="eyebrow">MYSTERY ESCAPE GAME</p>
+        <h1>학교에 숨겨진<br><span>비밀</span></h1>
+        <p class="description">
+          아무도 없는 학교에 남겨진 수상한 단서들.<br>
+          다섯 개의 비밀을 풀고 학교를 탈출하라!
+        </p>
+        <div class="game-info">
+          <span>🔎 문제 <b id="totalCount">5</b>개</span>
+          <span>💡 힌트 제공</span>
+          <span>🚪 최종 탈출</span>
+        </div>
+        <button class="main-btn" onclick="startGame()">
+          게임 시작하기 →
+        </button>
+      </div>
+    </section>
+
+    <!-- 게임 화면 -->
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-header">
+        <span id="roomName">ROOM 01</span>
+        <span id="progressText">1 / 5</span>
+      </div>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="room-icon" id="roomIcon">🚪</div>
+        <p class="eyebrow">MISSION</p>
+        <h2 id="questionTitle">첫 번째 단서</h2>
+        <p id="questionText"></p>
+
+        <div id="choiceArea"></div>
+
+        <div id="answerArea" class="hidden">
+          <input id="answerInput"
+                 type="text"
+                 placeholder="정답을 입력하세요"
+                 autocomplete="off">
+        </div>
+
+        <p id="feedback"></p>
+
+        <button id="submitBtn" class="main-btn"
+                onclick="checkAnswer()">
+          정답 확인
+        </button>
+
+        <button class="hint-btn" onclick="showHint()">
+          💡 힌트 보기
+        </button>
+
+        <p id="hintText" class="hint-text hidden"></p>
+      </div>
+
+      <button class="back-btn" onclick="goHome()">
+        ← 처음 화면으로
+      </button>
+    </section>
+
+    <!-- 성공 화면 -->
+    <section id="successScreen" class="screen hidden">
+      <div class="success-card">
+        <div class="hero-icon">🏆</div>
+        <p class="eyebrow">MISSION COMPLETE</p>
+        <h1>탈출 성공!</h1>
+        <p>학교에 숨겨진 모든 비밀을 밝혀냈습니다.</p>
+        <h2 id="finalScore">5 / 5</h2>
+        <button class="main-btn" onclick="goHome()">
+          처음으로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <!-- 교사 편집 화면 -->
+    <section id="teacherScreen" class="screen hidden">
+      <div class="editor-header">
+        <p class="eyebrow">TEACHER CONTROL PANEL</p>
+        <h1>⚙ 게임 관리</h1>
+        <p>문제와 정답, 힌트를 직접 편집하세요.</p>
+      </div>
+
+      <div class="editor-actions">
+        <button class="main-btn" onclick="addQuestion()">
+          ＋ 문제 추가
+        </button>
+        <button class="save-btn" onclick="saveQuestions()">
+          💾 저장하기
+        </button>
+      </div>
+
+      <div id="editorList"></div>
+
+      <div class="editor-footer">
+        <button class="reset-btn" onclick="resetQuestions()">
+          기본 문제로 초기화
+        </button>
+        <button class="back-btn" onclick="goHome()">
+          게임 화면으로 돌아가기
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    THE SECRET SCHOOL · ESCAPE THE MYSTERY
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
