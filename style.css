@@ -350,3 +350,27 @@ footer {
   }
 }
 
+/* 문제별 이미지 */
+.question-image-area {
+  width: 100%;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #52627a;
+  background: #0b1120;
+}
+
+.question-image-area img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  margin: auto;
+}
+
+@media (max-width: 600px) {
+  .question-image-area img {
+    max-height: 250px;
+  }
+}
+
