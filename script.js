@@ -75,6 +75,18 @@ function showQuestion() {
     (currentIndex / questions.length * 100) + "%";
 
   document.getElementById("roomIcon").textContent = q.icon;
+  
+const imageArea = document.getElementById("questionImageArea");
+const questionImage = document.getElementById("questionImage");
+
+if (q.image) {
+  questionImage.src = q.image;
+  imageArea.classList.remove("hidden");
+} else {
+  questionImage.removeAttribute("src");
+  imageArea.classList.add("hidden");
+}
+
   document.getElementById("questionTitle").textContent = q.title;
   document.getElementById("questionText").textContent = q.question;
   document.getElementById("feedback").textContent = "";
@@ -214,6 +226,14 @@ function renderEditor() {
     card.className = "editor-card";
 
     const choices = (q.choices || []).join("\n");
+    questions.forEach((q, index) => {
+    const card = document.createElement("div");
+    card.className = "editor-card";
+
+    // 문제에 저장된 사진 정보 불러오기
+    card.dataset.image = q.image || "";
+
+    const choices = (q.choices || []).join("\n");
     const answers = (q.answer || []).join(", ");
 
     card.innerHTML = `
@@ -230,6 +250,17 @@ function renderEditor() {
       <label class="editor-label">아이콘 (이모지)</label>
       <input class="editor-input" data-field="icon"
         value="${escapeHTML(q.icon)}">
+
+<label class="editor-label">문제 사진 업로드</label>
+<input class="editor-input"
+       type="file"
+       accept="image/*"
+       onchange="uploadQuestionImage(${index}, this)">
+<img
+  src="${escapeHTML(q.image || '')}"
+  style="width:100%;max-height:180px;object-fit:contain;
+         margin-top:10px;border-radius:10px;
+         ${q.image ? '' : 'display:none;'}">
 
       <label class="editor-label">문제 유형</label>
       <select class="editor-select" data-field="type">
@@ -270,6 +301,7 @@ function readEditor() {
       card.querySelector(`[data-field="${field}"]`).value.trim();
 
     updated.push({
+      image: card.dataset.image || questions[updated.length]?.image || "",
       title: get("title"),
       room: get("room"),
       icon: get("icon") || "🔎",
@@ -390,3 +422,46 @@ function showBestScorePlaceholder() {
   // 현재 버전에서는 별도 점수 저장 없이 탈출 결과를 표시합니다.
 }
 
+
+function uploadQuestionImage(index, input) {
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("이미지 파일만 업로드할 수 있습니다.");
+    return;
+  }
+
+  // 이미지 크기 제한: 1MB
+  if (file.size > 1024 * 1024) {
+    alert("이미지는 1MB 이하로 업로드해 주세요.");
+    input.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    const cards = document.querySelectorAll(".editor-card");
+    const card = cards[index];
+
+    card.dataset.image = event.target.result;
+
+    let preview = card.querySelector(".image-preview");
+
+    if (!preview) {
+      preview = document.createElement("img");
+      preview.className = "image-preview";
+      preview.style.width = "100%";
+      preview.style.maxHeight = "180px";
+      preview.style.objectFit = "contain";
+      preview.style.marginTop = "10px";
+      card.appendChild(preview);
+    }
+
+    preview.src = event.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
