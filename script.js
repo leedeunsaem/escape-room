@@ -215,7 +215,6 @@ function openTeacher() {
   renderEditor();
   showScreen("teacherScreen");
 }
-
 // 문제 목록 표시
 function renderEditor() {
   const list = document.getElementById("editorList");
@@ -225,12 +224,7 @@ function renderEditor() {
     const card = document.createElement("div");
     card.className = "editor-card";
 
-    const choices = (q.choices || []).join("\n");
-    questions.forEach((q, index) => {
-    const card = document.createElement("div");
-    card.className = "editor-card";
-
-    // 문제에 저장된 사진 정보 불러오기
+    // 기존 사진 정보 불러오기
     card.dataset.image = q.image || "";
 
     const choices = (q.choices || []).join("\n");
@@ -251,16 +245,17 @@ function renderEditor() {
       <input class="editor-input" data-field="icon"
         value="${escapeHTML(q.icon)}">
 
-<label class="editor-label">문제 사진 업로드</label>
-<input class="editor-input"
-       type="file"
-       accept="image/*"
-       onchange="uploadQuestionImage(${index}, this)">
-<img
-  src="${escapeHTML(q.image || '')}"
-  style="width:100%;max-height:180px;object-fit:contain;
-         margin-top:10px;border-radius:10px;
-         ${q.image ? '' : 'display:none;'}">
+      <label class="editor-label">문제 사진 업로드</label>
+      <input class="editor-input"
+        type="file"
+        accept="image/*"
+        onchange="uploadQuestionImage(${index}, this)">
+
+      <img class="image-preview"
+        src="${escapeHTML(q.image || '')}"
+        style="width:100%;max-height:180px;object-fit:contain;
+        margin-top:10px;border-radius:10px;
+        ${q.image ? '' : 'display:none;'}">
 
       <label class="editor-label">문제 유형</label>
       <select class="editor-select" data-field="type">
@@ -290,6 +285,7 @@ function renderEditor() {
     list.appendChild(card);
   });
 }
+
 
 // 편집 내용 읽기
 function readEditor() {
